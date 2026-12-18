@@ -1,0 +1,118 @@
+defmodule PhoenixIotDashboardWeb.PtkLedgerLive do
+  use PhoenixIotDashboardWeb, :live_view
+
+  import Ecto.Query
+  alias PhoenixIotDashboard.Repo
+  alias PhoenixIotDashboard.Ledger.PtkEntry
+
+  @impl true
+  def mount(_params, _session, socket) do
+    if connected?(socket) do
+      Phoenix.PubSub.subscribe(PhoenixIotDashboard.PubSub, "ptk_ledger:updates")
+    end
+
+    entries = list_entries("ALL", "ALL")
+
+    {:ok,
+     socket
+     |> assign(:page_title, "PTK Ledger & Telemetry Audit")
+     |> assign(:selected_domain, "ALL")
+     |> assign(:selected_case, "ALL")
+     |> assign(:alerts_only, false)
+     |> assign(:entries, entries)
+     |> assign(:alert_count, Enum.count(entries, &alert_active?/1))}
+  end
+
+  @impl true
+  def handle_event("filter", %{"domain" => domain, "case_ref" => case_ref}, socket) do
+    entries = list_entries(domain, case_ref, socket.assigns.alerts_only)
+
+    {:noreply,
+     socket
+     |> assign(:selected_domain, domain)
+     |> assign(:selected_case, case_ref)
+     |> assign(:entries, entries)
+     |> assign(:alert_count, Enum.count(entries, &alert_active?/1))}
+  end
+
+  @impl true
+  def handle_event("toggle_alerts_only", _params, socket) do
+    alerts_only = !socket.assigns.alerts_only
+    entries = list_entries(socket.assigns.selected_domain, socket.assigns.selected_case, alerts_only)
+
+    {:noreply,
+     socket
+     |> assign(:alerts_only, alerts_only)
+     |> assign(:entries, entries)
+     |> assign(:alert_count, Enum.count(entries, &alert_active?/1))}
+  end
+
+  @impl true
+  def handle_info({:ptk_entry_ingested, _record, _alert?}, socket) do
+    entries =
+      list_entries(
+        socket.assigns.selected_domain,
+        socket.assigns.selected_case,
+        socket.assigns.alerts_only
+      )
+
+    {:noreply,
+     socket
+     |> assign(:entries, entries)
+     |> assign(:alert_count, Enum.count(entries, &alert_active?/1))}
+  end
+
+  defp list_entries(domain, case_ref, alerts_only \\ false) do
+    query =
+      from e in PtkEntry,
+        order_by: [desc: e.ingested_at]
+
+    query =
+      if domain != "ALL", do: where(query, [e], e.domain == ^domain), else: query
+
+    query =
+      if case_ref != "ALL", do: where(query, [e], e.case_reference == ^case_ref), else: query
+
+    query =
+      if alerts_only, do: where(query, [e], e.alert_triggered == true), else: query
+
+    Repo.all(query)
+  end
+
+  defp alert_active?(%PtkEntry{} = entry) do
+    entry.alert_triggered == true or
+      get_in(entry.payload || %{}, ["alert_threshold_exceeded"]) == true
+  end
+
+  defp format_payload_summary(%PtkEntry{domain: "financial_reconciliation", payload: p}) do
+    variance = p["target_variance_usd"] || 0
+    "Target Variance: $#{:erlang.float_to_binary(variance * 1.0, decimals: 2)} (#{p["source_a"]} vs. #{p["source_b"]})"
+  end
+
+  defp format_payload_summary(%PtkEntry{domain: "hydraulic_telemetry_node", payload: p}) do
+    base = "#{p["type"]} @ #{p["location"]}"
+
+    if p["volume_gallons"] do
+      "#{base} — #{p["volume_gallons"]} gal (#{p["register_value_ft"]} ft)"
+    else
+      base
+    end
+  end
+
+  defp format_payload_summary(%PtkEntry{domain: "personal_property_ledger", payload: p}) do
+    val = p["valuation_usd"] || 0
+    "TY #{p["tax_year"]} (ID #{p["assessment_id"]}): $#{:erlang.float_to_binary(val * 1.0, decimals: 2)} [#{p["change_reason"]}]"
+  end
+
+  defp format_payload_summary(%PtkEntry{domain: "parcel_registry", payload: p}) do
+    apns = Enum.join(p["apns"] || [], ", ")
+    "#{p["axis"]} (#{p["acreage"]} ac) — APNs: #{apns}"
+  end
+
+  defp format_payload_summary(%PtkEntry{domain: "disputed_hardware_asset", payload: p}) do
+    qty = if p["quantity"], do: "x#{p["quantity"]}", else: "qty unspecified"
+    "#{p["asset"]} (#{qty}) — Custodian: #{p["custodian"]}"
+  end
+
+  defp format_payload_summary(%PtkEntry{payload: p}) do
+    Jason.

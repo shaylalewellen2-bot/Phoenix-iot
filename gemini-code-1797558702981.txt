@@ -1,0 +1,14 @@
+<div class="flex items-center gap-2">
+  <a
+    href={~p"/ptk-ledger/export?format=csv&case_ref=#{@selected_case}&domain=#{@selected_domain}&alerts_only=#{@alerts_only}"}
+    class="rounded-md bg-zinc-800 px-3 py-1.5 text-sm font-medium text-white hover:bg-zinc-700 transition"
+  >
+    Export CSV
+  </a>
+  <a
+    href={~p"/ptk-ledger/export?format=json&case_ref=#{@selected_case}&domain=#{@selected_domain}&alerts_only=#{@alerts_only}"}
+    class="rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-700 transition"
+  >
+    Export JSON
+  </a>
+</div>

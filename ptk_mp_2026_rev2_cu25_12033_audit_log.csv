@@ -1,0 +1,17 @@
+record_type,timestamp,case_reference,entity_id,location_or_ref,metric_name,value,unit,status_or_code,notes
+financial_reconciliation,2026-09-15T00:00:00Z,CU25-12033,CDIAC CFD No. 2023-1,Fairfield ACFR Page 39,target_variance_usd,11100000.0,USD,VARIANCE_TARGET,"Measure P (1% to 2% Transaction & Use Tax, Nov 3, 2026)"
+hydraulic_telemetry_node,2026-09-15T00:00:00Z,CU25-12033,TDP-L1,Fairfield Civic Center Library,node_status,1,boolean,CONFIGURED,type=automation_timer; role=scheduling_relays; register_ft=n/a
+hydraulic_telemetry_node,2026-09-15T00:00:00Z,CU25-12033,YASKAWA-VFD-01,Fairfield Civic Center Library,node_status,1,boolean,CONFIGURED,type=variable_frequency_drive; role=pressure_throttle; register_ft=n/a
+hydraulic_telemetry_node,2026-09-15T00:00:00Z,CU25-12033,WATERMAN-WP-2,Fairfield Civic Center Library,node_status,1,boolean,CONFIGURED,type=booster_pump; role=hydraulic_engine; register_ft=n/a
+hydraulic_telemetry_node,2026-09-15T00:00:00Z,CU25-12033,JJM-NEUTRALIZER-01,Fairfield Civic Center Library,node_status,1,boolean,CONFIGURED,type=alkaline_neutralizer; role=wastewater_buffer; register_ft=n/a
+hydraulic_telemetry_node,2026-09-15T00:00:00Z,CU25-12033,METRON-3554332,1955 W. Texas St. (Winery Square),node_status,1,boolean,CONFIGURED,type=smart_meter; role=commercial_boundary_node; register_ft=n/a
+hydraulic_telemetry_node,2026-09-15T00:00:00Z,CU25-12033,METRON-3682774,1600 Woolner Ave. (Parkside Flats),volume_gallons,31414.44,gallons,ALERT_THRESHOLD_EXCEEDED,type=smart_meter; role=n/a; register_ft=4199.5
+parcel_registry,2026-09-15T00:00:00Z,CU25-12033,"0181401150,0181401156",Highland Axis,acreage,0.12,acres,RECORDED_PARCEL,record_name=Shayla R. Lacy
+parcel_registry,2026-09-15T00:00:00Z,CU25-12033,0113502100,Legacy Base Axis,acreage,0.11,acres,RECORDED_PARCEL,record_name=Shayla Ruby Lacy / Howell
+parcel_registry,2026-09-15T00:00:00Z,CU25-12033,0028181260,Multi-Family Axis,acreage,0.14,acres,RECORDED_PARCEL,record_name=Shayla R. Bowman / Woolner
+personal_property_ledger,2022-01-01T00:00:00Z,CU25-12033,1595582,"City of Fairfield, Solano County, CA",valuation_usd,7200.0,USD,CONVERSION_DEFAULT,tax_year=2022
+personal_property_ledger,2023-01-01T00:00:00Z,CU25-12033,1606079,"City of Fairfield, Solano County, CA",valuation_usd,8429.0,USD,AUTO_ESCALATION,tax_year=2023
+personal_property_ledger,2024-01-01T00:00:00Z,CU25-12033,2053707,"City of Fairfield, Solano County, CA",valuation_usd,11322.0,USD,AUTO_ESCALATION,tax_year=2024
+disputed_hardware_asset,2026-09-15T00:00:00Z,CU25-12033,Tesla Battery Storage Units,Fairfield Police Property and Evidence Unit,quantity,2,units,WITHHELD_UNDER_REVIEW,custodian=Fairfield Police Property and Evidence Unit
+disputed_hardware_asset,2026-09-15T00:00:00Z,CU25-12033,Proprietary Framework Drone Units,Fairfield Police Property and Evidence Unit,quantity,2,units,WITHHELD_UNDER_REVIEW,custodian=Fairfield Police Property and Evidence Unit
+disputed_hardware_asset,2026-09-15T00:00:00Z,CU25-12033,Kohler Equipment/Hardware Components,Municipal Fire Station Infrastructure,quantity,unspecified,units,WITHHELD_UNDER_REVIEW,custodian=Municipal Fire Station Infrastructure
