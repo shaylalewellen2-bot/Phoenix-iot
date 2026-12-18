@@ -1,0 +1,76 @@
+{
+  "corridor_name": "8-City 707 Regenerative Corridor",
+  "framework": "The Phoenix Turnkey Framework (PTK-MP-2026-REV2)",
+  "region": "Solano County & California Delta (707)",
+  "explicitly_excluded_municipalities": [
+    "American Canyon"
+  ],
+  "sites_and_nodes": [
+    {
+      "node_id": "FAIRFIELD-BUSCH-3101",
+      "site_name": "Matt Garcia Vertical Farm",
+      "municipality": "Fairfield",
+      "address_or_location": "3101 Busch Drive, Fairfield, CA 94533",
+      "footprint_notes": "Former Budweiser plant remodel; strictly non-residential",
+      "domain": "Controlled-Environment Agriculture & Telemetry",
+      "telemetry_and_ledger_role": "Applies smart-meter flow monitoring, threshold alerting, and append-only ledger tracking"
+    },
+    {
+      "node_id": "FAIRFIELD-CIVIC-AUDIT",
+      "site_name": "Fairfield Civic & Hydraulic Audit Loop",
+      "municipality": "Fairfield",
+      "address_or_location": "Fairfield Civic Center Library, 1955 W. Texas St., and 1600 Woolner Ave.",
+      "domain": "Municipal Audit & Hydraulic Telemetry",
+      "telemetry_and_ledger_role": "Tracks CDIAC CFD No. 2023-1 vs. ACFR p. 39 variance ($11.1M), hydraulic nodes (TDP-L1, Yaskawa VFD, Waterman WP-2, JJM Neutralizer, Metron 3554332 & 3682774), parcels, property assessments, and disputed hardware (CU25-12033)"
+    },
+    {
+      "node_id": "VALLEJO-STURGEON-BAY",
+      "site_name": "Sturgeon Bay",
+      "municipality": "Vallejo",
+      "address_or_location": "Vallejo Naval Shipyard / Mare Island, Vallejo, CA",
+      "footprint_notes": "Separate facility from Matt Garcia Vertical Farm",
+      "domain": "Sturgeon Aquaculture & Water Filtration",
+      "telemetry_and_ledger_role": "Closed-loop recirculating aquaculture system (RAS) and water-filtration monitoring on the shared ledger standard"
+    },
+    {
+      "node_id": "BRANNAN-ISLAND-DELTA",
+      "site_name": "Brannan Island Biogas, Agriculture & Field Node",
+      "municipality": "Rio Vista / Brannan Island (California Delta)",
+      "address_or_location": "Brannan Island, CA",
+      "domain": "Biogas, Agriculture & Delta Field Research",
+      "telemetry_and_ledger_role": "Biogas-to-SAF / LCFS modeling, agricultural & pig-farm field research, and proposed Brannan Island transit loop"
+    },
+    {
+      "node_id": "MONTEZUMA-HILLS-WIND",
+      "site_name": "Montezuma Hills Clean Energy & Hydrogen Node",
+      "municipality": "Rio Vista / Solano County",
+      "address_or_location": "Montezuma Hills, Solano County, CA",
+      "domain": "Wind Energy & Clean Hydrogen (Section 45V / 45Z)",
+      "telemetry_and_ledger_role": "Clean energy and hydrogen credit modeling node"
+    },
+    {
+      "node_id": "POINT-BUCKLER-DELTA",
+      "site_name": "Point Buckler Habitat & Delta Conservation Node",
+      "municipality": "Suisun Bay / Solano County",
+      "address_or_location": "Point Buckler, CA",
+      "domain": "Habitat Restoration & Delta Smelt Conservation",
+      "telemetry_and_ledger_role": "Ecological and Delta conservation tracking"
+    },
+    {
+      "node_id": "BENICIA-GREEN-FUEL",
+      "site_name": "Benicia Green Fuel Pathway Node",
+      "municipality": "Benicia",
+      "address_or_location": "Benicia, CA",
+      "domain": "Green Fuel Pathways",
+      "telemetry_and_ledger_role": "Regional clean/green fuel corridor alignment"
+    },
+    {
+      "node_id": "REGIONAL-SOLANO-WORKFORCE",
+      "site_name": "Solano Workforce & Corridor Hub (Vacaville, Suisun City, Dixon, Rio Vista, Vallejo, Benicia, Fairfield)",
+      "municipality": "Solano County Corridor Municipalities (excl. American Canyon)",
+      "address_or_location": "Solano County, CA",
+      "domain": "Workforce Pipeline & Public Records Oversight",
+      "telemetry_and_ledger_role": "Supports displaced workers and graduates via Abby's Ambassadors / Bow Tie Academy and municipal ledger oversight"
+    }
+  ]
+}
