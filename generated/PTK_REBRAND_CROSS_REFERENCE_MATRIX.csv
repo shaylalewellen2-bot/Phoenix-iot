@@ -1,0 +1,6 @@
+record_type,record_count,date_range_utc,metric_fields,status_categories,nonroutine_status_count,content_summary
+disputed_hardware_asset,3,2026-09-15 to 2026-09-15,quantity,nonroutine,3,Disputed asset records present; item and custodian details withheld.
+financial_reconciliation,1,2026-09-15 to 2026-09-15,target_variance_usd,nonroutine,1,Financial reconciliation data present; independently validate before reliance.
+hydraulic_telemetry_node,6,2026-09-15 to 2026-09-15,node_status; volume_gallons,nonroutine; routine,1,Telemetry and equipment status data present; operational details withheld.
+parcel_registry,3,2026-09-15 to 2026-09-15,acreage,routine,0,Parcel records present; identifying and property details withheld.
+personal_property_ledger,3,2022-01-01 to 2024-01-01,valuation_usd,nonroutine,3,Property valuation records present; identifiers and amounts withheld.
