@@ -1,9 +1,0 @@
-record_type,timestamp,entity_id,location_or_ref,metric_name,value,unit,status_or_code,notes
-financial_audit,2026-09-15T00:00:00Z,CFD-2023-1,CDIAC_vs_ACFR_p39,ledger_variance,11100000.00,USD,DISCREPANCY,Matches projected Measure P deficit
-telemetry_node,2026-09-15T00:00:00Z,METRON-3682774,1600 Woolner Ave,register_reading,4199.5,ft,ACTIVE,Parkside Flats boundary
-telemetry_node,2026-09-15T00:00:00Z,METRON-3682774,1600 Woolner Ave,volume_deployed,31414.44,gallons,THRESHOLD_ALERT,Overwatering/runoff anomaly
-property_assessment,2022-01-01T00:00:00Z,1595582,Solano County,valuation,7200.00,USD,Conversion Default,Baseline personal attribute line
-property_assessment,2023-01-01T00:00:00Z,1606079,Solano County,valuation,8429.00,USD,Escalated,Automated annual scale
-property_assessment,2024-01-01T00:00:00Z,2053707,Solano County,valuation,11322.00,USD,Escalated,Automated annual scale
-hardware_custody,2026-09-15T00:00:00Z,CU25-12033,Fairfield PD Evidence,tesla_battery_units,2,units,WITHHELD,Case reference CU25-12033
-hardware_custody,2026-09-15T00:00:00Z,CU25-12033,Fairfield PD Evidence,framework_drone_units,2,units,WITHHELD,Data privacy & monitoring

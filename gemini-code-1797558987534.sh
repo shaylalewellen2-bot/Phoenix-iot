@@ -1,1 +1,0 @@
-mix test test/phoenix_iot_dashboard_web/live/ptk_ledger_live_test.exs
