@@ -42,3 +42,17 @@ CSV input is classified before processing. Supported input schemas are:
 Raw vendor and CDIAC exports are summarized without including source identifiers or
 financial values. The existing cross-reference matrix is an output schema and is not
 accepted as a replacement audit-log input.
+
+## Read-only dashboard
+
+Install the optional dashboard dependency and start the read-only Streamlit app:
+
+```bash
+python -m pip install -r requirements.txt
+streamlit run dashboard.py
+```
+
+The dashboard defaults to the generated cross-reference matrix (or the source audit
+log if the matrix is unavailable). It accepts supported CSV uploads, validates the
+schema, and displays only de-identified summaries. It does not write or append ledger
+events.

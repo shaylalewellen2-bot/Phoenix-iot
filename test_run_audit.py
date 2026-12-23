@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 import run_audit
+import dashboard
 
 
 class SchemaDetectionTests(unittest.TestCase):
@@ -66,6 +67,31 @@ class SchemaDetectionTests(unittest.TestCase):
         rendered = str(summary)
         self.assertNotIn("Private", rendered)
         self.assertNotIn("123.45", rendered)
+
+    def test_dashboard_summarizes_uploaded_audit_log(self):
+        content = (
+            b"record_type,timestamp,metric_name,status_or_code\n"
+            b"telemetry,2026-09-15T00:00:00Z,node_status,CONFIGURED\n"
+        )
+        schema, rows = dashboard.summarize_csv(content, "audit.csv")
+
+        self.assertEqual(schema, run_audit.SCHEMA_AUDIT_LOG)
+        self.assertEqual(rows[0]["record_count"], "1")
+        self.assertNotIn("CONFIGURED", str(rows))
+
+    def test_dashboard_rejects_unknown_schema(self):
+        with self.assertRaisesRegex(ValueError, "Unsupported CSV schema"):
+            dashboard.summarize_csv(
+                b"name,description\nExample,Unknown format\n", "unknown.csv"
+            )
+
+    def test_dashboard_rejects_short_rows(self):
+        content = (
+            b"record_type,timestamp,metric_name,status_or_code\n"
+            b"telemetry,2026-09-15T00:00:00Z,node_status\n"
+        )
+        with self.assertRaisesRegex(ValueError, "does not match its header"):
+            dashboard.summarize_csv(content, "audit.csv")
 
 
 if __name__ == "__main__":
