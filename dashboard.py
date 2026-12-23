@@ -13,6 +13,74 @@ import run_audit
 ROOT = Path(__file__).resolve().parent
 DEFAULT_MATRIX = ROOT / "generated" / "PTK_REBRAND_CROSS_REFERENCE_MATRIX.csv"
 DEFAULT_AUDIT_LOG = ROOT / "ptk_mp_2026_rev2_cu25_12033_audit_log.csv"
+CORRIDOR_NODES = [
+    {
+        "name": "Benicia",
+        "latitude": 38.0494,
+        "longitude": -122.1586,
+        "corridor_role": "Western Bay gateway and Carquinez Strait connection",
+        "variance_marker": "—",
+        "color": [13, 148, 136, 210],
+    },
+    {
+        "name": "Dixon",
+        "latitude": 38.4455,
+        "longitude": -121.8233,
+        "corridor_role": "Northern agricultural and workforce gateway",
+        "variance_marker": "—",
+        "color": [13, 148, 136, 210],
+    },
+    {
+        "name": "Fairfield",
+        "latitude": 38.2494,
+        "longitude": -122.0399,
+        "corridor_role": "County-seat civic and regional coordination anchor",
+        "variance_marker": (
+            "$11,100,000 source-level target variance; not allocated to a city"
+        ),
+        "color": [220, 38, 38, 230],
+    },
+    {
+        "name": "Rio Vista",
+        "latitude": 38.1558,
+        "longitude": -121.6917,
+        "corridor_role": "Southern Delta gateway",
+        "variance_marker": "—",
+        "color": [13, 148, 136, 210],
+    },
+    {
+        "name": "Suisun City",
+        "latitude": 38.2382,
+        "longitude": -122.0402,
+        "corridor_role": "Central transit and waterfront connector",
+        "variance_marker": "—",
+        "color": [13, 148, 136, 210],
+    },
+    {
+        "name": "Vacaville",
+        "latitude": 38.3566,
+        "longitude": -121.9877,
+        "corridor_role": "Northern employment and agribusiness hub",
+        "variance_marker": "—",
+        "color": [13, 148, 136, 210],
+    },
+    {
+        "name": "Vallejo",
+        "latitude": 38.1041,
+        "longitude": -122.2566,
+        "corridor_role": "Western Bay urban gateway",
+        "variance_marker": "—",
+        "color": [13, 148, 136, 210],
+    },
+    {
+        "name": "Unincorporated Solano / Cordelia Hub",
+        "latitude": 38.2140,
+        "longitude": -122.1360,
+        "corridor_role": "I-80 / I-680 regional logistics connector",
+        "variance_marker": "—",
+        "color": [13, 148, 136, 210],
+    },
+]
 
 
 def summarize_csv(content: bytes, filename: str) -> Tuple[str, List[Dict[str, str]]]:
@@ -64,6 +132,56 @@ def summarize_csv(content: bytes, filename: str) -> Tuple[str, List[Dict[str, st
     )
 
 
+def build_corridor_deck():
+    import pydeck as pdk
+
+    nodes = CORRIDOR_NODES
+    return pdk.Deck(
+        layers=[
+            pdk.Layer(
+                "ScatterplotLayer",
+                data=nodes,
+                get_position="[longitude, latitude]",
+                get_fill_color="color",
+                get_radius=700,
+                radius_min_pixels=5,
+                radius_max_pixels=18,
+                pickable=True,
+                auto_highlight=True,
+            ),
+            pdk.Layer(
+                "TextLayer",
+                data=nodes,
+                get_position="[longitude, latitude]",
+                get_text="name",
+                get_size=13,
+                get_color=[39, 39, 42],
+                get_pixel_offset=[0, -12],
+                get_alignment_baseline="'bottom'",
+            ),
+        ],
+        initial_view_state=pdk.ViewState(
+            latitude=38.30,
+            longitude=-122.00,
+            zoom=8.2,
+            pitch=0,
+        ),
+        map_style="https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
+        tooltip={
+            "html": (
+                "<b>{name}</b><br/>"
+                "Role: {corridor_role}<br/>"
+                "Approximate coordinates: {latitude}, {longitude}<br/>"
+                "CFD No. 2023-1 variance: {variance_marker}"
+            ),
+            "style": {
+                "backgroundColor": "#18181b",
+                "color": "white",
+            },
+        },
+    )
+
+
 def main() -> None:
     import streamlit as st
 
@@ -104,41 +222,72 @@ def main() -> None:
         st.error(str(exc))
         st.stop()
 
-    if only_nonroutine:
-        rows = [
-            row
-            for row in rows
-            if int(row["nonroutine_status_count"] or 0) > 0
-        ]
-
-    total_records = sum(int(row["record_count"] or 0) for row in rows)
-    nonroutine_count = sum(
-        int(row["nonroutine_status_count"] or 0) for row in rows
+    summary_tab, corridor_tab = st.tabs(
+        ["Ledger Summary", "8 City Corridor & CDIAC Nodes"]
     )
-    metric_columns = st.columns(3)
-    metric_columns[0].metric("Records summarized", total_records)
-    metric_columns[1].metric("Nonroutine records", nonroutine_count)
-    metric_columns[2].metric("Record types shown", len(rows))
-    st.caption(f"Detected schema: `{schema}` · Source: `{filename}`")
-    summary_frame = pd.DataFrame(rows, columns=run_audit.OUTPUT_COLUMNS)
-    st.dataframe(summary_frame, use_container_width=True, hide_index=True)
-    if not summary_frame.empty:
-        st.bar_chart(
-            summary_frame.set_index("record_type")["record_count"].astype(int)
+    with summary_tab:
+        summary_rows = rows
+        if only_nonroutine:
+            summary_rows = [
+                row
+                for row in rows
+                if int(row["nonroutine_status_count"] or 0) > 0
+            ]
+
+        total_records = sum(
+            int(row["record_count"] or 0) for row in summary_rows
+        )
+        nonroutine_count = sum(
+            int(row["nonroutine_status_count"] or 0) for row in summary_rows
+        )
+        metric_columns = st.columns(3)
+        metric_columns[0].metric("Records summarized", total_records)
+        metric_columns[1].metric("Nonroutine records", nonroutine_count)
+        metric_columns[2].metric("Record types shown", len(summary_rows))
+        st.caption(f"Detected schema: `{schema}` · Source: `{filename}`")
+        summary_frame = pd.DataFrame(
+            summary_rows, columns=run_audit.OUTPUT_COLUMNS
+        )
+        st.dataframe(summary_frame, use_container_width=True, hide_index=True)
+        if not summary_frame.empty:
+            st.bar_chart(
+                summary_frame.set_index("record_type")["record_count"].astype(int)
+            )
+
+        output = io.StringIO(newline="")
+        writer = csv.DictWriter(
+            output, fieldnames=run_audit.OUTPUT_COLUMNS, lineterminator="\n"
+        )
+        writer.writeheader()
+        writer.writerows(summary_frame.to_dict(orient="records"))
+        st.download_button(
+            label="Download filtered de-identified summary",
+            data=output.getvalue().encode("utf-8"),
+            file_name="PTK_REBRAND_CROSS_REFERENCE_MATRIX.csv",
+            mime="text/csv",
         )
 
-    output = io.StringIO(newline="")
-    writer = csv.DictWriter(
-        output, fieldnames=run_audit.OUTPUT_COLUMNS, lineterminator="\n"
-    )
-    writer.writeheader()
-    writer.writerows(summary_frame.to_dict(orient="records"))
-    st.download_button(
-        label="Download filtered de-identified summary",
-        data=output.getvalue().encode("utf-8"),
-        file_name="PTK_REBRAND_CROSS_REFERENCE_MATRIX.csv",
-        mime="text/csv",
-    )
+    with corridor_tab:
+        st.subheader("Solano County 8 City Corridor")
+        st.caption(
+            "City and hub coordinates are approximate orientation points, not "
+            "facility locations. Corridor roles are descriptive. The $11.1M "
+            "CFD No. 2023-1 target variance is a source-level reference associated "
+            "with Fairfield ACFR records; it is not allocated to any city and "
+            "requires independent validation."
+        )
+        st.pydeck_chart(build_corridor_deck(), use_container_width=True, height=560)
+        map_rows = [
+            {
+                "Node": node["name"],
+                "Latitude (approx.)": node["latitude"],
+                "Longitude (approx.)": node["longitude"],
+                "Corridor Role": node["corridor_role"],
+                "CFD No. 2023-1 Variance Marker": node["variance_marker"],
+            }
+            for node in CORRIDOR_NODES
+        ]
+        st.dataframe(pd.DataFrame(map_rows), use_container_width=True, hide_index=True)
 
 
 if __name__ == "__main__":

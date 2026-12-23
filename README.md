@@ -55,4 +55,6 @@ streamlit run dashboard.py
 The dashboard defaults to the generated cross-reference matrix (or the source audit
 log if the matrix is unavailable). It accepts supported CSV uploads, validates the
 schema, and displays only de-identified summaries. It does not write or append ledger
-events.
+events. The "8 City Corridor & CDIAC Nodes" tab maps approximate city/hub orientation
+points and descriptive corridor roles; its $11.1M variance marker is a source-level
+reference, not a city allocation, and requires independent validation.

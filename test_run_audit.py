@@ -93,6 +93,36 @@ class SchemaDetectionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "does not match its header"):
             dashboard.summarize_csv(content, "audit.csv")
 
+    def test_corridor_map_has_all_nodes_and_only_source_level_variance_marker(self):
+        names = {node["name"] for node in dashboard.CORRIDOR_NODES}
+        self.assertEqual(
+            names,
+            {
+                "Benicia",
+                "Dixon",
+                "Fairfield",
+                "Rio Vista",
+                "Suisun City",
+                "Vacaville",
+                "Vallejo",
+                "Unincorporated Solano / Cordelia Hub",
+            },
+        )
+        marked_nodes = [
+            node
+            for node in dashboard.CORRIDOR_NODES
+            if node["variance_marker"] != "—"
+        ]
+        self.assertEqual([node["name"] for node in marked_nodes], ["Fairfield"])
+        self.assertIn("not allocated to a city", marked_nodes[0]["variance_marker"])
+
+    def test_corridor_deck_has_interactive_node_and_label_layers(self):
+        deck = dashboard.build_corridor_deck()
+        self.assertEqual(
+            [layer.type for layer in deck.layers],
+            ["ScatterplotLayer", "TextLayer"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
