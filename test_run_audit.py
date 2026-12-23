@@ -105,7 +105,7 @@ class SchemaDetectionTests(unittest.TestCase):
                 "Suisun City",
                 "Vacaville",
                 "Vallejo",
-                "Unincorporated Solano / Cordelia Hub",
+                "Unincorporated Solano (Cordelia / Elmira)",
             },
         )
         marked_nodes = [
@@ -115,6 +115,15 @@ class SchemaDetectionTests(unittest.TestCase):
         ]
         self.assertEqual([node["name"] for node in marked_nodes], ["Fairfield"])
         self.assertIn("not allocated to a city", marked_nodes[0]["variance_marker"])
+        self.assertEqual(marked_nodes[0]["radius"], 2400)
+        self.assertEqual(marked_nodes[0]["color"], [220, 38, 38, 230])
+        self.assertTrue(
+            all(
+                38.0 <= node["latitude"] <= 38.5
+                and -122.4 <= node["longitude"] <= -121.5
+                for node in dashboard.CORRIDOR_NODES
+            )
+        )
 
     def test_corridor_deck_has_interactive_node_and_label_layers(self):
         deck = dashboard.build_corridor_deck()
