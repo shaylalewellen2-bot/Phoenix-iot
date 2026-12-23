@@ -1,1 +1,0 @@
-python verify_ptk_hash_chain.py ptk_ledger_export.json

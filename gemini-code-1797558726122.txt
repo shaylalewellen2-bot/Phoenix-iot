@@ -1,1 +1,0 @@
-get "/ptk-ledger/export", PtkLedgerExportController, :export
