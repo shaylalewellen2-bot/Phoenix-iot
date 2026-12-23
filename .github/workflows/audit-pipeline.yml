@@ -1,0 +1,40 @@
+name: Audit Pipeline
+
+on:
+  push:
+    paths:
+      - "run_audit.py"
+      - "ptk_mp_2026_rev2_cu25_12033_audit_log.csv"
+      - "generated/PTK_REBRAND_CROSS_REFERENCE_MATRIX.csv"
+      - ".github/workflows/audit-pipeline.yml"
+  pull_request:
+    paths:
+      - "run_audit.py"
+      - "ptk_mp_2026_rev2_cu25_12033_audit_log.csv"
+      - "generated/PTK_REBRAND_CROSS_REFERENCE_MATRIX.csv"
+      - ".github/workflows/audit-pipeline.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run audit pipeline
+        run: python run_audit.py
+
+      - name: Upload cross-reference matrix
+        uses: actions/upload-artifact@v4
+        with:
+          name: cross-reference-matrix
+          path: generated/PTK_REBRAND_CROSS_REFERENCE_MATRIX.csv
